@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio | Trần Tấn Đạt</title>
+
+  <!-- Font & Icon -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <style>
+  :root {
+    --bg: #f8fafc;
+    --text: #0f172a;
+    --muted: #64748b;
+    --card: #ffffff;
+    --accent: #3b82f6;
+    --accent-dark: #1d4ed8;
+  }
+  body.dark {
+    --bg: #0f172a;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --card: #1e293b;
+    --accent: #60a5fa;
+    --accent-dark: #3b82f6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .3s, color .3s;
+    scroll-behavior: smooth;
+  }
+  a { color: var(--accent); text-decoration:none }
+  a:hover { text-decoration:underline }
+
+  header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:99;
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(10px);
+  }
+  body.dark header { background: rgba(15,23,42,0.7); }
+  nav a { margin:0 14px; font-weight:500; color:var(--text); }
+  nav a:hover { color: var(--accent-dark); }
+  .theme-toggle {
+    cursor:pointer;
+    border:none;
+    background:var(--accent);
+    color:#fff;
+    border-radius:50%;
+    width:38px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: background .3s;
+  }
+  .theme-toggle:hover{ background:var(--accent-dark); }
+
+  section {
+    padding:100px 8% 80px;
+    max-width:1100px;
+    margin:auto;
+  }
+
+  /* Hero Section */
+  .hero {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    text-align:center;
+    background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color:#fff;
+  }
+  .hero img {
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #fff;
+    margin-bottom:20px;
+  }
+  .hero h1 {
+    font-size:42px;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .hero p {
+    font-size:18px;
+    opacity:0.9;
+  }
+
+  /* About */
+  .about {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:40px;
+  }
+  .about p { color: var(--muted); line-height:1.7; }
+
+  /* Skills */
+  .skills-list {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap:16px;
+    margin-top:24px;
+  }
+  .skill {
+    background:var(--card);
+    padding:16px;
+    border-radius:12px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.05);
+    text-align:center;
+    font-weight:600;
+  }
+
+  /* Projects */
+.projects {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap:22px;
+    margin-top:24px;
+  }
+  .project {
+    background:var(--card);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 8px 24px rgba(0,0,0,0.05);
+    transition:transform .3s, box-shadow .3s;
+  }
+  .project:hover {
+    transform: translateY(-6px);
+    box-shadow:0 12px 32px rgba(0,0,0,0.12);
+  }
+  .project img {
+    width:100%;
+    height:160px;
+    object-fit:cover;
+  }
+  .project .content {
+    padding:16px;
+  }
+  .project h3 {margin-bottom:8px;}
+  .project p {color:var(--muted);font-size:15px;line-height:1.5;}
+
+  /* Contact */
+  .contact {
+    text-align:center;
+  }
+  .contact p { color:var(--muted); margin:6px 0; }
+  footer {
+    text-align:center;
+    padding:30px;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  @media(max-width:768px){
+    .about { grid-template-columns:1fr; }
+    header { flex-direction:column; gap:10px; }
+  }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo"><strong>Trần Tấn Đạt</strong></div>
+    <nav>
+      <a href="#about">Giới thiệu</a>
+      <a href="#skills">Kỹ năng</a>
+      <a href="#projects">Dự án</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle"><i data-feather="moon"></i></button>
+  </header>
+
+  <section class="hero" id="hero">
+    <img src="assets/avatar.jpg" alt="Avatar">
+    <h1>Trần Tấn Đạt</h1>
+    <p>UX/UI Designer | Front-End Developer Learner</p>
+  </section>
+
+  <section id="about">
+    <h2>Giới thiệu</h2>
+    <div class="about">
+      <p>
+        Xin chào! Tôi là <strong>Trần Tấn Đạt</strong> (sinh ngày <strong>14/09/2005</strong>),
+        một người yêu thích thiết kế giao diện và trải nghiệm người dùng.
+        Tôi không chỉ tập trung vào vẻ đẹp thẩm mỹ mà còn hướng tới sự tối ưu về tương tác và trải nghiệm người dùng.
+      </p>
+      <p>
+        Với mong muốn phát triển sự nghiệp trong lĩnh vực <strong>UX/UI Design</strong>,
+        tôi đang rèn luyện các kỹ năng từ thiết kế nguyên mẫu, xây dựng giao diện tương tác
+        đến lập trình web cơ bản để có thể biến ý tưởng thành sản phẩm hoàn thiện.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Kỹ năng</h2>
+    <div class="skills-list">
+      <div class="skill">Figma</div>
+      <div class="skill">Adobe XD</div>
+      <div class="skill">HTML / CSS</div>
+      <div class="skill">Canva</div>
+      <div class="skill">Prototyping</div>
+      <div class="skill">Teamwork</div>
+      <div class="skill">Time Management</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Dự án</h2>
+    <div class="projects">
+      <div class="project">
+        <img src="assets/project1.jpg" alt="Project 1">
+        <div class="content">
+<h3>Thiết kế App “Smart Routine”</h3>
+          <p>Ứng dụng quản lý thời gian cá nhân với giao diện tối giản, tập trung vào trải nghiệm người dùng.</p>
+        </div>
+      </div>
+      <div class="project">
+        <img src="assets/project2.jpg" alt="Project 2">
+        <div class="content">
+          <h3>Website Portfolio cá nhân</h3>
+          <p>Xây dựng website giới thiệu bản thân và dự án với giao diện hiện đại, tối ưu cho thiết bị di động.</p>
+        </div>
+      </div>
+      <div class="project">
+        <img src="assets/project3.jpg" alt="Project 3">
+        <div class="content">
+          <h3>Landing Page Coffee Concept</h3>
+          <p>Thiết kế trang giới thiệu thương hiệu quán cà phê mang phong cách ấm áp, thân thiện.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Liên hệ</h2>
+    <div class="contact">
+      <p>📞 0937 477 401</p>
+      <p>✉️ <a href="mailto:trantandat1409@gmail.com">trantandat1409@gmail.com</a></p>
+      <p>📍 Biên Hòa, Đồng Nai</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Trần Tấn Đạt — Designed with 💙
+  </footer>
+
+  <script>
+    feather.replace();
+
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const icon = toggle.querySelector('i');
+      icon.dataset.feather = document.body.classList.contains('dark') ? 'sun' : 'moon';
+      feather.replace();
+    });
+  </script>
+</body>
+</html>
